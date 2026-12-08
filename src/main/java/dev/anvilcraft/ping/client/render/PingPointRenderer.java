@@ -11,7 +11,7 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.state.gui.GuiTextRenderState;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.TickRateManager;
@@ -179,7 +179,7 @@ public class PingPointRenderer {
         poseStack.pushMatrix();
         poseStack.translate(x, -25);
         guiGraphics.fill(
-            RenderPipelines.DEBUG_QUADS,
+            GuiPipeline.DEFAULT,
             -1,
             -1,
             textWidth,

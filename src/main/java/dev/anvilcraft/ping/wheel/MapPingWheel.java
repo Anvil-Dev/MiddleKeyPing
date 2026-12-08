@@ -32,9 +32,9 @@ public final class MapPingWheel extends WheelScreen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        this.parent.extractRenderState(graphics, mouseX, mouseY, partialTick);
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        this.parent.extractRenderState(graphics);
+        super.extractRenderState(graphics);
     }
 
     @Override

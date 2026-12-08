@@ -29,14 +29,14 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Gu-ZT/aleeve-atlas
-          ref: dev/26.3
+          ref: dev/26.4
           path: .temp/aleeve-atlas
 
       - name: Checkout Bonded Peaks API
         uses: actions/checkout@v4
         with:
           repository: Gu-ZT/bonded-peaks
-          ref: dev/26.3
+          ref: dev/26.4
           path: .temp/bonded-peaks
 
       - name: validate gradle wrapper
