@@ -22,7 +22,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RenderGuiEvent;
+import net.neoforged.neoforge.client.event.RenderHudEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix3x2f;
@@ -54,7 +54,7 @@ public class PingPointRenderer {
     }
 
     @SubscribeEvent
-    public static void onGuiRender(RenderGuiEvent.Pre event) {
+    public static void onGuiRender(RenderHudEvent.Pre event) {
         if (PROJECTED_PINGS.isEmpty()) {
             return;
         }
