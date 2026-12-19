@@ -28,14 +28,14 @@ jobs:
       - name: Checkout Atlas API
         uses: actions/checkout@v4
         with:
-          repository: Gu-ZT/aleeve-atlas
+          repository: Anvil-Dev/aleeve-atlas
           ref: dev/26.4
           path: .temp/aleeve-atlas
 
       - name: Checkout Bonded Peaks API
         uses: actions/checkout@v4
         with:
-          repository: Gu-ZT/bonded-peaks
+          repository: Anvil-Dev/bonded-peaks
           ref: dev/26.4
           path: .temp/bonded-peaks
 

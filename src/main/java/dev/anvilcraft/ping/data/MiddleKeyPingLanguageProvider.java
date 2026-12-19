@@ -8,7 +8,7 @@ import net.neoforged.neoforge.common.data.LanguageProvider;
 
 public class MiddleKeyPingLanguageProvider extends LanguageProvider {
     public MiddleKeyPingLanguageProvider(PackOutput output) {
-        super(output, MiddleKeyPing.MOD_ID, "en_us");
+        super(output.withModId(MiddleKeyPing.MOD_ID), "en_us");
     }
 
     @Override
