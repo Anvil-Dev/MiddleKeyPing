@@ -130,8 +130,8 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 dependencies {
     compileOnly 'org.jspecify:jspecify:1.0.0'
-    compileOnly("dev.dubhe.map:aleeve_atlas-neoforge-26.4:0.0.1+build.+") { transitive = false }
-    testImplementation("dev.dubhe.map:aleeve_atlas-neoforge-26.4:0.0.1+build.+") { transitive = false }
+    compileOnly("dev.dubhe.map:aleeve_atlas-neoforge-26.4.1:0.0.1+build.+") { transitive = false }
+    testImplementation("dev.dubhe.map:aleeve_atlas-neoforge-26.4.1:0.0.1+build.+") { transitive = false }
     testImplementation platform("org.junit:junit-bom:5.11.4")
     testImplementation "org.junit.jupiter:junit-jupiter"
     testRuntimeOnly "org.junit.platform:junit-platform-launcher"

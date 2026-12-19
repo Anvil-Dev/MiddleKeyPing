@@ -14,7 +14,7 @@ plugins {
 if (providers.gradleProperty('aleeveAtlasDir').isPresent()) {
     includeBuild(providers.gradleProperty('aleeveAtlasDir').get()) {
         dependencySubstitution {
-            substitute module('dev.dubhe.map:aleeve_atlas-neoforge-26.4') using project(':')
+            substitute module('dev.dubhe.map:aleeve_atlas-neoforge-26.4.1') using project(':')
         }
     }
 }
@@ -22,7 +22,7 @@ if (providers.gradleProperty('aleeveAtlasDir').isPresent()) {
 if (providers.gradleProperty('bondedPeaksDir').isPresent()) {
     includeBuild(providers.gradleProperty('bondedPeaksDir').get()) {
         dependencySubstitution {
-            substitute module('dev.dubhe.bonded:bonded-peaks-26.4') using project(':')
+            substitute module('dev.dubhe.bonded:bonded-peaks-26.4.1') using project(':')
         }
     }
 }
