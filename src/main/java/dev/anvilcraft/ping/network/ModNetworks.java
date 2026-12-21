@@ -19,6 +19,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.function.BiPredicate;
+import java.util.function.Predicate;
 
 @EventBusSubscriber(modid = MiddleKeyPing.MOD_ID)
 public class ModNetworks {
@@ -40,14 +41,17 @@ public class ModNetworks {
             throw new IllegalStateException("Cannot send clientbound payloads on the client");
         } else if (entity.level().getChunkSource() instanceof ServerChunkCache chunkCache) {
             ChunkMap.TrackedEntity trackedEntity = ((ChunkMapAccessor) chunkCache.chunkMap).getEntityMap().get(entity.getId());
+            if (trackedEntity == null) {
+                return;
+            }
             for (ServerPlayerConnection connection : trackedEntity.seenBy) {
                 ServerPlayer player = connection.getPlayer();
                 if (!senderReceiverPredicate.test(sender, player)) continue;
-                PacketDistributor.sendToPlayer(player, payload, payloads);
+                sendIfSupported(player, payload, payloads);
             }
             if (trackedEntity.entity instanceof ServerPlayer player) {
                 if (!senderReceiverPredicate.test(sender, player)) return;
-                PacketDistributor.sendToPlayer(player, payload, payloads);
+                sendIfSupported(player, payload, payloads);
             }
         }
     }
@@ -64,7 +68,34 @@ public class ModNetworks {
                 continue;
             }
             if (!senderReceiverPredicate.test(sender, player)) continue;
-            PacketDistributor.sendToPlayer(player, payload, payloads);
+            sendIfSupported(player, payload, payloads);
         }
+    }
+
+    private static void sendIfSupported(
+        ServerPlayer player,
+        CustomPacketPayload payload,
+        CustomPacketPayload... payloads
+    ) {
+        if (!hasAllChannels(player.connection::hasChannel, payload, payloads)) {
+            return;
+        }
+        PacketDistributor.sendToPlayer(player, payload, payloads);
+    }
+
+    static boolean hasAllChannels(
+        Predicate<CustomPacketPayload> channelCheck,
+        CustomPacketPayload payload,
+        CustomPacketPayload... payloads
+    ) {
+        if (!channelCheck.test(payload)) {
+            return false;
+        }
+        for (CustomPacketPayload extra : payloads) {
+            if (!channelCheck.test(extra)) {
+                return false;
+            }
+        }
+        return true;
     }
 }
