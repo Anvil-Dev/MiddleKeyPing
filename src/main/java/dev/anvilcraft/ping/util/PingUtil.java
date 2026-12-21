@@ -11,7 +11,9 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -37,7 +39,7 @@ public class PingUtil {
         if (pingType == PingType.UNIFORM) {
             pingType = PingType.GENERIC;
         }
-        ClientPacketDistributor.sendToServer(new PositionPingPayload(Component.empty(), position, pingType));
+        sendToServerIfSupported(new PositionPingPayload(Component.empty(), position, pingType));
     }
 
 
@@ -45,7 +47,15 @@ public class PingUtil {
         if (pingType == PingType.UNIFORM) {
             pingType = PingType.GENERIC;
         }
-        ClientPacketDistributor.sendToServer(new EntityPingPayload(Component.empty(), entity.getUUID(), pingType));
+        sendToServerIfSupported(new EntityPingPayload(Component.empty(), entity.getUUID(), pingType));
+    }
+
+    private static void sendToServerIfSupported(CustomPacketPayload payload) {
+        ClientPacketListener connection = Minecraft.getInstance().getConnection();
+        if (connection == null || !connection.hasChannel(payload.type())) {
+            return;
+        }
+        ClientPacketDistributor.sendToServer(payload);
     }
 
     public static final KeyMapping.Category CATEGORY = new KeyMapping.Category(MiddleKeyPing.of("middle_key_ping"));
