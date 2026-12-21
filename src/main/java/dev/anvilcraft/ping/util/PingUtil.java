@@ -10,7 +10,9 @@ import dev.anvilcraft.ping.wheel.WheelMenu;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -36,7 +38,7 @@ public class PingUtil {
         if (pingType == PingType.UNIFORM) {
             pingType = PingType.GENERIC;
         }
-        PacketDistributor.sendToServer(new PositionPingPayload(Component.empty(), position, pingType));
+        sendToServerIfSupported(new PositionPingPayload(Component.empty(), position, pingType));
     }
 
 
@@ -44,7 +46,15 @@ public class PingUtil {
         if (pingType == PingType.UNIFORM) {
             pingType = PingType.GENERIC;
         }
-        PacketDistributor.sendToServer(new EntityPingPayload(Component.empty(), entity.getUUID(), pingType));
+        sendToServerIfSupported(new EntityPingPayload(Component.empty(), entity.getUUID(), pingType));
+    }
+
+    private static void sendToServerIfSupported(CustomPacketPayload payload) {
+        ClientPacketListener connection = Minecraft.getInstance().getConnection();
+        if (connection == null || !connection.hasChannel(payload.type())) {
+            return;
+        }
+        PacketDistributor.sendToServer(payload);
     }
 
     public static final String CATEGORY = "key.categories.middle_key_ping";
