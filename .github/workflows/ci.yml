@@ -5,6 +5,7 @@ on:
     branches:
       - releases/**
     paths:
+      - .github/workflows/**
       - src/**
       - common/**
       - fabric/**
@@ -27,7 +28,7 @@ jobs:
       - name: Checkout Atlas API
         uses: actions/checkout@v4
         with:
-          repository: Gu-ZT/aleeve-atlas
+          repository: Anvil-Dev/aleeve-atlas
           ref: dev/1.21.8
           path: .temp/aleeve-atlas
 
