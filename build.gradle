@@ -117,11 +117,11 @@ dependencies {
     testImplementation platform("org.junit:junit-bom:5.11.4")
     testImplementation "org.junit.jupiter:junit-jupiter"
     testRuntimeOnly "org.junit.platform:junit-platform-launcher"
-    jarJar(implementation("dev.anvilcraft.lib:anvillib-codec-neoforge-1.21.11:2.0.0+snapshot.599"))
-    jarJar(implementation("dev.anvilcraft.lib:anvillib-config-neoforge-1.21.11:2.0.0+snapshot.599"))
-    jarJar(implementation("dev.anvilcraft.lib:anvillib-network-neoforge-1.21.11:2.0.0+snapshot.599"))
-    jarJar(implementation("dev.anvilcraft.lib:anvillib-wheel-neoforge-1.21.11:2.0.0+snapshot.599"))
-    jarJar(implementation("dev.anvilcraft.lib:anvillib-integration-neoforge-1.21.11:2.0.0+snapshot.599"))
+    jarJar(implementation("dev.anvilcraft.lib:anvillib-codec-neoforge-1.21.11:2.0.1+snapshot.787"))
+    jarJar(implementation("dev.anvilcraft.lib:anvillib-config-neoforge-1.21.11:2.0.1+snapshot.787"))
+    jarJar(implementation("dev.anvilcraft.lib:anvillib-network-neoforge-1.21.11:2.0.1+snapshot.787"))
+    jarJar(implementation("dev.anvilcraft.lib:anvillib-wheel-neoforge-1.21.11:2.0.1+snapshot.787"))
+    jarJar(implementation("dev.anvilcraft.lib:anvillib-integration-neoforge-1.21.11:2.0.1+snapshot.787"))
 }
 
 tasks.named('test') {
